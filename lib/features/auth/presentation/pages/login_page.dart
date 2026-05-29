@@ -39,7 +39,7 @@ class _LoginPageState extends State<LoginPage> {
     final provider = context.watch<AuthProvider>();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Iniciar Sesión')),
+      appBar: AppBar(title: const Text('Iniciar sesión')),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(

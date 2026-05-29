@@ -33,24 +33,18 @@ import 'features/tasks/presentation/providers/task_provider.dart';
 final sl = GetIt.instance;
 
 void setupDependencies() {
-  // Core
   sl.registerLazySingleton(() => http.Client());
   sl.registerLazySingleton(() => TokenStorage());
   sl.registerLazySingleton(() => HttpClient(sl(), sl()));
 
-  // ===================== AUTH =====================
-  // Data Sources
   sl.registerLazySingleton<AuthRemoteDataSource>(() => AuthRemoteDataSourceImpl(sl()));
-  // Repositories
   sl.registerLazySingleton<AuthRepository>(
     () => AuthRepositoryImpl(remoteDataSource: sl(), tokenStorage: sl()),
   );
-  // Use Cases
   sl.registerLazySingleton(() => LoginUseCase(sl()));
   sl.registerLazySingleton(() => RegisterUseCase(sl()));
   sl.registerLazySingleton(() => LogoutUseCase(sl()));
   sl.registerLazySingleton(() => GetCurrentUserUseCase(sl()));
-  // Provider (Factory para que se pueda instanciar limpio o singleton si es global)
   sl.registerFactory(
     () => AuthProvider(
       loginUseCase: sl(),
@@ -60,17 +54,13 @@ void setupDependencies() {
     ),
   );
 
-  // ===================== PROJECTS =====================
   // Data Sources
   sl.registerLazySingleton<ProjectRemoteDataSource>(() => ProjectRemoteDataSourceImpl(sl()));
-  // Repositories
   sl.registerLazySingleton<ProjectRepository>(() => ProjectRepositoryImpl(sl()));
-  // Use Cases
   sl.registerLazySingleton(() => GetProjectsUseCase(sl()));
   sl.registerLazySingleton(() => CreateProjectUseCase(sl()));
   sl.registerLazySingleton(() => UpdateProjectUseCase(sl()));
   sl.registerLazySingleton(() => DeleteProjectUseCase(sl()));
-  // Provider
   sl.registerFactory(
     () => ProjectProvider(
       getProjectsUseCase: sl(),
@@ -80,18 +70,13 @@ void setupDependencies() {
     ),
   );
 
-  // ===================== TASKS =====================
-  // Data Sources
   sl.registerLazySingleton<TaskRemoteDataSource>(() => TaskRemoteDataSourceImpl(sl()));
-  // Repositories
   sl.registerLazySingleton<TaskRepository>(() => TaskRepositoryImpl(sl()));
-  // Use Cases
   sl.registerLazySingleton(() => GetTasksUseCase(sl()));
   sl.registerLazySingleton(() => CreateTaskUseCase(sl()));
   sl.registerLazySingleton(() => UpdateTaskUseCase(sl()));
   sl.registerLazySingleton(() => DeleteTaskUseCase(sl()));
   sl.registerLazySingleton(() => ToggleTaskCompleteUseCase(sl()));
-  // Provider
   sl.registerFactory(
     () => TaskProvider(
       getTasksUseCase: sl(),

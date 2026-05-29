@@ -20,9 +20,7 @@ class AuthRepositoryImpl implements AuthRepository {
     final request = LoginRequest(email: email, password: password);
     final response = await remoteDataSource.login(request);
     await tokenStorage.saveToken(response.token);
-    // Asumiendo que el login no devuelve el usuario completo en algunos backends, 
-    // pero según el prompt /register lo hace. Si login no lo hace, se puede manejar.
-    // Usaremos un dummy si es nulo, o el provisto por la API.
+
     if (response.user != null) {
       return AuthMapper.dtoToEntity(response.user!);
     }
