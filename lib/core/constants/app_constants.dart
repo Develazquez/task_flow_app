@@ -1,1 +1,1 @@
-const String baseUrl = 'http://18.214.153.44:8080/';
+const String baseUrl = 'http://18.214.153.44:8080/api/v1';

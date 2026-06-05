@@ -51,12 +51,21 @@ class HttpClient {
   http.Response _handleResponse(http.Response response) {
     if (response.statusCode >= 200 && response.statusCode < 300) {
       return response;
-    } else if (response.statusCode == 401 || response.statusCode == 403) {
-      throw AuthException('No autorizado');
+    }
+
+    String errorMessage = '';
+    try {
+      final body = jsonDecode(response.body);
+      errorMessage = body['error'] ?? body['message'] ?? '';
+    } catch (_) {
+    }
+
+    if (response.statusCode == 401 || response.statusCode == 403) {
+      throw AuthException(errorMessage.isNotEmpty ? errorMessage : 'No autorizado');
     } else if (response.statusCode == 400 || response.statusCode == 422) {
-      throw ValidationException('Error de validación');
+      throw ValidationException(errorMessage.isNotEmpty ? errorMessage : 'Error de validación');
     } else {
-      throw ServerException('Error del servidor: ${response.statusCode}');
+      throw ServerException(errorMessage.isNotEmpty ? errorMessage : 'Error del servidor: ${response.statusCode}');
     }
   }
 }
